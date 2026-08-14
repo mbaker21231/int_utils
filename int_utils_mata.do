@@ -56,33 +56,93 @@ real matrix int_mult(real matrix X,real matrix Y,|real scalar digits)
 	return(r_down(rowmin((X[.,1]:*Y[.,1],X[.,1]:*Y[.,2],X[.,2]:*Y[.,1],X[.,2]:*Y[.,2])),digits),
 		r_up(rowmax((X[.,1]:*Y[.,1],X[.,1]:*Y[.,2],X[.,2]:*Y[.,1],X[.,2]:*Y[.,2])),digits))
 }
-real matrix int_pow(real matrix X,real scalar pow,|real scalar digits)
+real matrix int_pow(real matrix X, real scalar pow, | real scalar digits)
 {
-	real matrix Marker1,Marker2,X1
-	real scalar foo
-	
-	if (args()==2) digits=1e-8
+    real matrix Z
+    real scalar i, a, b, lo, hi, isint
 
-	if (pow>0) {
-		X1=X:^pow
-		Marker1=(X[,2]):<0
-		Marker2=(X[,2]:>=0):*(X[,1]:<0)
-		X1=abs(X):^pow
-		X1[,1]=X1[,1]:*(1:-Marker2)
-		X1=X1:*(1:-Marker1):+Marker1:*X1[,2::1]
-	}
-	else if (pow==0) X1=J(rows(X),2,0)
-	else {
-		Marker2=X:<=0
-		X1=X[,2::1]
-		X1=X1:^pow
-		foo=runiform(1,1)
-		X1=X1:*(1:-Marker2):+foo:*Marker2
-		_editvalue(X1,foo,.)
-	}
-	X1=r_down(X1[,1],digits),r_up(X1[,2],digits)
-	return(X1)
+    if (args()==2) digits=1e-8
+
+    Z = J(rows(X),2,.)
+    isint = (pow == floor(pow))
+
+    for (i=1; i<=rows(X); i++) {
+
+        a = X[i,1]
+        b = X[i,2]
+
+        /* Missing input -> missing interval */
+        if (missing(a) | missing(b)) continue
+
+        /* x^0 = 1 */
+        if (pow==0) {
+            lo = 1
+            hi = 1
+        }
+
+        /* Positive powers */
+        else if (pow>0) {
+
+            /* Integer powers */
+            if (isint) {
+
+                /* Odd power: x^p is increasing everywhere */
+                if (mod(pow,2)==1) {
+                    lo = a^pow
+                    hi = b^pow
+                }
+
+                /* Even power */
+                else {
+
+                    /* Entire interval negative */
+                    if (b<0) {
+                        lo = b^pow
+                        hi = a^pow
+                    }
+
+                    /* Entire interval positive */
+                    else if (a>0) {
+                        lo = a^pow
+                        hi = b^pow
+                    }
+
+                    /* Interval contains zero */
+                    else {
+                        lo = 0
+                        hi = max((a^pow,b^pow))
+                    }
+                }
+            }
+
+            /* Noninteger positive powers:
+               require nonnegative interval */
+            else {
+                if (a<0) continue
+
+                lo = a^pow
+                hi = b^pow
+            }
+        }
+
+        /* Negative powers:
+           current documented convention requires
+           the interval to be strictly positive */
+        else {
+            if (a<=0) continue
+
+            /* x^p is decreasing on x>0 when p<0 */
+            lo = b^pow
+            hi = a^pow
+        }
+
+        Z[i,1] = r_down(lo,digits)
+        Z[i,2] = r_up(hi,digits)
+    }
+
+    return(Z)
 }
+
 real matrix int_matmult(real matrix X,real matrix Y,|real scalar digits)
 {
 	real matrix Z,P
@@ -305,7 +365,7 @@ real matrix int_rowmatvecmult(real matrix A,real matrix B,|real scalar digits)
 
 	return(C)
 }
-real matrix int_rowtranspose(real scalar A)
+real matrix int_rowtranspose(real matrix A)
 {
 	real matrix PV
 	real scalar dim,i,j
@@ -342,7 +402,7 @@ real matrix int_transpose(real matrix pI)
 
 	return(pHolder)
 }
-mata mlib create lint_utils, dir(PERSONAL) replace
-mata mlib add lint_utils *()
+mata mlib create lint_utils, dir(.) replace
+mata mlib add lint_utils *(), dir(.)
 mata mlib index
 end
