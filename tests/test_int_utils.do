@@ -115,7 +115,7 @@ printf("PASS: int_pow() existing valid cases\n")
    assert(missing(actual[1,1]))
    assert(missing(actual[1,2]))   
 
-printf("PASS: int_pow() edge cases\n")   
+printf("PASS: int_pow() basic cases\n")
    
 /* ============================================================
    ORDINARY INTERVAL MATRIX OPERATIONS

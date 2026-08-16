@@ -1,0 +1,10 @@
+v 3
+d int_utils: Tools for interval analysis and computation in Mata
+d
+d Distribution-Date: 20260816
+d Author: Matthew Baker
+d Support: mjbaker@hunter.cuny.edu
+d
+f lint_utils.mlib
+f int_utils.sthlp
+f mf_int_utils.sthlp

@@ -1,1610 +1,796 @@
 {smcl}
-{* 8aug2014}{...}
+{* 15aug2026}{...}
 {cmd:help int_utils}
 {hline}
 
 {title:Title}
 
 {p 4 4 2}
-{bf:int_utils -- Tools for interval analysis and computation}
+{bf:int_utils -- Tools for interval analysis and computation in Mata}
+
 
 {title:Contents}
 
-{col 5}{bf:help entry{col 41}Purpose}
+{col 5}{bf:Help entry}{col 41}{bf:Purpose}
 {col 5}{hline}
 
 {col 5}   {c TLC}{hline 27}{c TRC}
 {col 5}{hline 3}{c RT}{it: Basic arithmetic functions}{c LT}{hline}
 {col 5}   {c BLC}{hline 27}{c BRC}
 
-{col 5}{bf:{help int_utils##int_add:int_add()}{col 41} Add intervals}{...}
-
-
-{col 5}{bf:{help int_utils##int_sub:int_sub()}{col 41} Subtract intervals}{...}
-
-
-{col 5}{bf:{help int_utils##int_mult:int_mult()}{col 41} Multiply intervals}{...}
-
-
-{col 5}{bf:{help int_utils##int_pow:int_pow()}{col 41} Raise intervals to a power}{...}
-
+{col 5}{bf:{help int_utils##int_add:int_add()}}{col 41}Add intervals
+{col 5}{bf:{help int_utils##int_sub:int_sub()}}{col 41}Subtract intervals
+{col 5}{bf:{help int_utils##int_mult:int_mult()}}{col 41}Multiply intervals element by element
+{col 5}{bf:{help int_utils##int_pow:int_pow()}}{col 41}Raise intervals to a scalar power
 
 {col 5}   {c TLC}{hline 30}{c TRC}
 {col 5}{hline 3}{c RT}{it: Expanded arithmetic functions}{c LT}{hline}
 {col 5}   {c BLC}{hline 30}{c BRC}
 
-{col 5}{bf:{help int_utils##int_matmult:int_matmult()}{col 41} Multiply interval matrices}{...}
-
-
-{col 5}{bf:{help int_utils##int_rowmult:int_rowmult()}{col 41} Multiply rows of intervals}{...}
-
-
-{col 5}{bf:{help int_utils##int_rowadd:int_rowadd()}{col 41} Add rows of intervals}{...}
-
-
-{col 5}{bf:{help int_utils##int_transpose:int_transpose()}{col 41} Transpose an interval matrix}{...}
-
+{col 5}{bf:{help int_utils##int_matmult:int_matmult()}}{col 41}Multiply interval matrices
+{col 5}{bf:{help int_utils##int_rowmult:int_rowmult()}}{col 41}Multiply intervals across rows
+{col 5}{bf:{help int_utils##int_rowadd:int_rowadd()}}{col 41}Add intervals across rows
+{col 5}{bf:{help int_utils##int_transpose:int_transpose()}}{col 41}Transpose an interval matrix
 
 {col 5}   {c TLC}{hline 46}{c TRC}
-{col 5}{hline 3}{c RT}{it: Expanded arithmetic row-form matrix functions}{c LT}{hline}
+{col 5}{hline 3}{c RT}{it: Row-form matrix functions}{c LT}{hline}
 {col 5}   {c BLC}{hline 46}{c BRC}
 
-{col 5}{bf:{help int_utils##int_rowmatmult:int_rowmatmult()}{col 41} Multiply interval matrices listed as rows}{...}
-
-
-{col 5}{bf:{help int_utils##int_rowmatvecmult:int_rowmatvecmult()}{col 41} Multiply interval matrices listed as rows with interval (row) vector}{...}
-
-
-{col 5}{bf:{help int_utils##int_rowtranspose:int_rowtranspose()}{col 41} Transpose interval matrix listed as a row}{...}
-
+{col 5}{bf:{help int_utils##int_rowmatmult:int_rowmatmult()}}{col 41}Multiply square interval matrices stored as rows
+{col 5}{bf:{help int_utils##int_rowmatvecmult:int_rowmatvecmult()}}{col 41}Multiply row-form interval matrices by row-form vectors
+{col 5}{bf:{help int_utils##int_rowtranspose:int_rowtranspose()}}{col 41}Transpose square interval matrices stored as rows
 
 {col 5}   {c TLC}{hline 24}{c TRC}
 {col 5}{hline 3}{c RT}{it: Interval set operations}{c LT}{hline}
 {col 5}   {c BLC}{hline 24}{c BRC}
 
-{col 5}{bf:{help int_utils##int_int:int_int()}{col 41} Intersection of intervals}{...}
-
-
-{col 5}{bf:{help int_utils##int_rowint:int_rowint()}{col 41} Rowwise intersection of intervals}{...}
-
-
-{col 5}{bf:{help int_utils##int_hun:int_hun()}{col 41} Interval hull}{...}
-
-
-{col 5}{bf:{help int_utils##int_rowhull:int_rowhull()}{col 41} Columnwise interval hull}{...}
-
-
-{col 5}{bf:{help int_utils##int_collect:int_collect()}{col 41} Collect intervals}{...}
-
+{col 5}{bf:{help int_utils##int_int:int_int()}}{col 41}Intersect intervals
+{col 5}{bf:{help int_utils##int_rowint:int_rowint()}}{col 41}Intersect corresponding row-form intervals
+{col 5}{bf:{help int_utils##int_hun:int_hun()}}{col 41}Compute interval hulls
+{col 5}{bf:{help int_utils##int_rowhun:int_rowhun()}}{col 41}Compute corresponding row-form interval hulls
+{col 5}{bf:{help int_utils##int_rowhull:int_rowhull()}}{col 41}Compute hulls down rows
+{col 5}{bf:{help int_utils##int_collect:int_collect()}}{col 41}Collect overlapping intervals
 
 {col 5}   {c TLC}{hline 27}{c TRC}
 {col 5}{hline 3}{c RT}{it: Various interval utilities}{c LT}{hline}
 {col 5}   {c BLC}{hline 27}{c BRC}
 
-{col 5}{bf:{help int_utils##int_mid:int_mid()}{col 41} Interval midpoint (returned as interval)}{...}
-
-
-{col 5}{bf:{help int_utils##mid:mid()}{col 41} Interval midpoint (scalar)}{...}
-
-
-{col 5}{bf:{help int_utils##int_mince:int_mince()}{col 41} Divide intervals into smaller intervals}{...}
-
-
-{col 5}{bf:{help int_utils##int_mesh:int_mesh()}{col 41} Make a series of intervals covering a region}{...}
-
-
-{col 5}{bf:{help int_utils##int_widths:int_widths()}{col 41} Compute interval widths}{...}
-
-
-{col 5}{bf:{help int_utils##radius:radius()}{col 41} Radii of intervals}{...}
-
-
-{col 5}{bf:{help int_utils##r_up:r_up()}{col 41} Round interval upwards}{...}
-
-
-{col 5}{bf:{help int_utils##r_down:r_down()}{col 41} Round interval downwards}{...}
+{col 5}{bf:{help int_utils##int_mid:int_mid()}}{col 41}Interval midpoints returned in interval form
+{col 5}{bf:{help int_utils##mid:mid()}}{col 41}Interval midpoints returned as scalars
+{col 5}{bf:{help int_utils##int_mince:int_mince()}}{col 41}Subdivide one interval coordinate
+{col 5}{bf:{help int_utils##int_mesh:int_mesh()}}{col 41}Create an interval mesh on [0,1]^n
+{col 5}{bf:{help int_utils##int_widths:int_widths()}}{col 41}Compute interval widths
+{col 5}{bf:{help int_utils##radius:radius()}}{col 41}Compute interval radii
+{col 5}{bf:{help int_utils##r_up:r_up()}}{col 41}Round upward
+{col 5}{bf:{help int_utils##r_down:r_down()}}{col 41}Round downward
 
 
 {title:Description}
 
-{p 4 4 2}
-The functions above provide a means of doing interval computations, along these lines described in texts such as  Jaulin et. al. (2001) or
-Moore et. al. (2009). Interval computations bear much resemblance to computations using convex sets. 
-The idea is to develop sums, products, differences, etc. that concatenate the possibilities of two intervals. As examples, consider
-the intervals [1,3] and [4,6]. The convenience is that often set computations can be performed by manipulating the 
-upper and lower bounds of the sets.{p_end}
+{pstd}
+{cmd:int_utils} provides Mata functions for interval arithmetic and related set computations. Intervals are represented using ordinary real matrices rather than a separate interval class. Adjacent pairs of columns represent interval bounds: columns 1 and 2 contain the lower and upper bounds of the first interval, columns 3 and 4 contain the lower and upper bounds of the second interval, and so on.
 
-{p 4 4 2}
-Another salient feature of interval arithmetic is the use of outward rounding; lower bounds are rounded down, while
-upper bounds are rounded up. This convention allows the user to retain
-control over numerical features of the problem, and also ensures that intervals are not inadvertently shrunk in the course
-of computation by numerical problems. The examples in {help int_utils##int_add:int_add()} presents an example as to how this works.
+{pstd}
+For example, the Mata row vector
 
-With a slight abuse of notation, consider:
+{com}. mata: X=(1,3,4,6)
 
-{col 5}Interval Addition:{col 41}[1,3]+[4,6]=[5,9]{...}
+{pstd}
+represents the two intervals [1,3] and [4,6]. An N-by-2 matrix represents an N-vector of intervals, while an r-by-(2c) matrix represents an r-by-c matrix of intervals.
 
-{col 5}Interval Subtraction:{col 41}[1,3]-[4,6]=[-3,-1]{...}
+{pstd}
+The basic arithmetic functions implement standard interval arithmetic. With a slight abuse of notation,
 
-{col 5}Interval Multiplication:{col 41}[1,3]*[4,6]=[4,18]
+{col 5}Interval addition:{col 41}[1,3]+[4,6]=[5,9]
+{col 5}Interval subtraction:{col 41}[1,3]-[4,6]=[-5,-1]
+{col 5}Interval multiplication:{col 41}[1,3]*[4,6]=[4,18]
 
-{p 4 4 2}
-For examples as to how the above operations work, see the individual help entries. The above-mentioned citations describe in detail
-how interval operations work in more complex cases. Unlike most packages that do interval computations, the above functions do not
-rely on description of an "interval class" but instead simply rely on standard mata matrices (for examples, see the individual help
-entries). 
+{pstd}
+Many functions use outward rounding. Lower bounds are rounded downward and upper bounds upward so that numerical rounding does not inadvertently shrink a computed interval. The optional argument {it:digits}, where available, is the rounding-control parameter passed to {help int_utils##r_down:r_down()} and {help int_utils##r_up:r_up()}. Its default value is {it:1e-8}.
 
-{title: Detailed descriptions of operations}
+{pstd}
+Unless stated otherwise, these functions do not validate that every lower bound is less than or equal to its corresponding upper bound. They also generally do not validate dimensions beyond what Mata requires during execution. Users should therefore supply correctly formed interval matrices.
 
-{col 5}{hline}
+{pstd}
+The package follows the interval-analysis conventions discussed in Jaulin et al. (2001) and Moore, Kearfott, and Cloud (2009).
+
+
+{title:Detailed descriptions of operations}
+
+
 {marker int_add}
-{bf:int_add() -- Addition of intervals for interval computations}
-
-{title:Syntax}
-
-{p 11 18 2}
-{it:real matrix} {cmd:int_add(}{it:real matrix X, real matrix Y [, real scalar digits]})
-
-{p 4 4 2}
-where
-
-{p 12 18 2}
-  {it:X}:  {it:real matrix} containing data (each pair of rows {it:i,i+1} of which represent intervals)
-  {p_end}
-{p 12 18 2}
-  {it:Y}:  {it:real matrix} containing data (each pair of rows {it:i,i+1} of which represent intervals)
-  {p_end}
-  
-{pstd}
-where
-
-{p 12 18 2}
-{it:digits}:  {it:real scalar} containing desired rounding. Default is {it:1e-8}.
-
-{title:Description}
-
-{pstd}
-{cmd:int_add()} computes interval sums of vectors or matrices. Rows of the input matrices {it: X,Y} are treated as usual, while
-each {it: pair} of columns are treated as intervals. Thus, an N-by-1 interval (row) vector should be represented in mata as an N-by-2 matrix,
-with lower limits appearing in the first column and upper limits appearing in the second column.
-An interval r-by-(2c) matrix would have lower limits in columns 1,3,5, etc. and upper limits appearing in columns 2,4,6, etc. 
-
-{pstd}
-Conceptually, interval addition is described by  adding all possible members of two interval sets together, creating another 
-interval. For example, adding the 
-two intervals [-1,5] and [2,4] gives the result [1,9]. {cmd:int_add()} can perform addition of any conformable matrices. 
-
-{title: Options}
-
-{pstd}
-The option {it: digits} specifies the minimal roundoff error used in interval computations. In effect, this sets the size of the
-smallest interval recognizable by the interval addition operation and is necessary for so as not to get misleading results in the
-course of interval computations.  The second example below shows how {cmd: int_add()} automatically rounds lower limits down
-and upper limits up according to {it: digits}. See {help int_utils##r_up:r_up()} or {help int_utils##r_down:r_down()} for further details concerning rounding.
-
-{title: Remarks}
-
-{pstd}
-{cmd: int_add()} does not check if it is in fact true that the lower limits of intervals are less than or equal to upper limits; hence, 
-users must exert care that this is in fact the case. 
-
-{pstd}Examples:
-
-Consider the addition of two interval vectors: 
-
-{com}. mata: X=(-1,1) \ (2,4)
-{com}. mata: Y=(2,3) \ (4,5) 
-{com}. mata: int_add(X,Y)
-{res}           {txt}   1   2     
-            {c TLC}{hline 7}{c TRC}
-          1 {c |}{res} 1   4 {c    |}
-          2 {c |}{res} 6   9 {c    |}
-            {c BLC}{hline 7}{c BRC}
-{txt}
-
-{pstd}
-An example featuring outward rounding:
-{p_end}
-
-{com}. mata: X=(-.123456799,-.123456798) 
-{com}. mata: Y=(0,0) 
-{com}. mata: int_add(X,Y)
-{res}           {txt}           1           2     
-            {c TLC}{hline 23}{c TRC}
-          1 {c |}{res} -.1234568   -.1234567 {c    |}
-            {c BLC}{hline 23}{c BRC}
-{txt}
-{com}. mata: int_add(X,Y,1e-10)
-{res}           {txt}             1             2     
-            {c TLC}{hline 27}{c TRC}
-          1 {c |}{res} -.123456799   -.123456798 {c    |}
-            {c BLC}{hline 27}{c BRC}
-{txt}
-			
-{title:Conformability}
-
-{pstd}
-{it:X} and {it:Y} must be conformable (i. e., vectors of the same length). Moreover, lower limits (entries in odd columns) should be 
-less than upper limits (entries in even columns). Some care must be exercised in assuring this, as {cmd: int_add()} does not check
-whether or not it is true.
-{p_end}
-
-{col 5}{hline}
-{marker int_sub}
-{bf:int_sub() -- Subtraction of intervals for interval computations}
-
-
-{title:Syntax}
-
-{p 11 18 2}
-{it:real matrix} {cmd:int_sub(}{it:real matrix X, real matrix Y [, real scalar digits]})
-
-{p 4 4 2}
-where
-
-{p 12 18 2}
-  {it:X}:  {it:real matrix} containing data (each pair of rows {it:i,i+1} of which represent intervals)
-  {p_end}
-{p 12 18 2}
-  {it:Y}:  {it:real matrix} containing data (each pair of rows {it:i,i+1} of which represent intervals)
-  {p_end}
-  
-{pstd}
-where
-
-{p 14 18 2}
-{it:digits}:  {it:real scalar} containing desired rounding. Default is {it:1e-8}.
-
-{title:Description}
-
-{pstd}
-{cmd:int_sub()} computes interval sums of vectors or matrices. Rows of the input matrices {it: X,Y} are treated as they 
-usually are with vectors, while
-each {it: pair} of columns are treated as intervals. Thus, an N-by-1 interval (row) vector should be stored in mata as an N-by-2 matrix,
-with lower limits appearing in the first column and upper limits appearing in the second column. {cmd: int_sub()} subtracts the
-interval matrix {it: Y} from the interval matrix {it: X}, or perhaps more correctly, the interval matrix represented by {it: Y} is 
-subtracted from the interval matrix represented by {it: X}.
-
-{pstd}
-Roughly speaking, interval subtraction can be viewed as the result of collecting all possible results when one interval is
-subtracted from another. For example, subtracting the 
-interval [-1,5] from the interval [2,4] gives the result [-3,5]. {cmd:int_sub()} can perform subtraction of any conformable 
-interval matrices. 
-
-{title: Options}
-
-{pstd}
-The option {it: digits} specifies the minimal roundoff error used in interval computations. In effect, this sets the size of the
-smallest interval recognizable by the interval addition operation and is necessary so as not to get misleading results in the
-course of interval computations.  The second example below shows how {cmd: int_sub()} automatically rounds lower limits down
-and upper limits up according to {it: digits}. See {help int_utils##r_up:r_up()} or {help int_utils##r_down:r_down()} for further details concerning rounding.
-
-{title: Remarks}
-
-{pstd}
-{cmd: int_sub()} does not check if it is in fact true that the lower limits of intervals are less than or equal to upper limits; hence, 
-users must exert care that this is in fact the case. 
-
-{pstd}Examples:
-
-Consider the sets of (interval) vectors: 
-
-{com}. mata: X=(-1,1) \ (2,4)
-{com}. mata: Y=(2,3) \ (4,5) 
-{com}. mata: int_sub(X,Y)
-{res}           {txt}    1    2     
-            {c TLC}{hline 9}{c TRC}
-          1 {c |}{res} -4   -1 {c    |}
-          2 {c |}{res} -3    0 {c    |}
-            {c BLC}{hline 9}{c BRC}
-{txt}
-
-{com}. mata: X=(-.123456799,-.123456798) 
-{com}. mata: Y=(0,0) 
-{com}. mata: int_sub(X,Y)
-{res}           {txt}           1           2     
-            {c TLC}{hline 23}{c TRC}
-          1 {c |}{res} -.1234568   -.1234567 {c    |}
-            {c BLC}{hline 23}{c BRC}
-{txt}
-{com}. mata: int_sub(X,Y,1e-10)
-{res}           {txt}             1             2     
-            {c TLC}{hline 27}{c TRC}
-          1 {c |}{res} -.123456799   -.123456798 {c    |}
-            {c BLC}{hline 27}{c BRC}
-{txt}
-
-
-			
-{title:Conformability}
-
-{pstd}
-{it:X} and {it:Y} must be conformable (i. e., matrices of the same dimension). Lower limits (entries in odd columns) should be 
-less than upper limits (entries in even columns); once again, this is not checked by {cmd: int_sub()} (or any 
-other command in {bf:int_utils}.   
-{p_end}
-
 {hline}
-{marker int_mult}
-{bf:int_mult() -- Multiplication of intervals for interval computations}
-
+{bf:int_add() -- Addition of intervals}
 
 {title:Syntax}
 
-{p 11 18 2}
-{it:real matrix} {cmd:int_mult(}{it:real matrix X, real matrix Y [, real scalar digits]})
-
-{p 4 4 2}
-where
-
-{p 12 18 2}
-  {it:X}:  {it:real matrix} containing data (each pair of rows {it:i,i+1} of which represent intervals)
-  {p_end}
-{p 12 18 2}
-  {it:Y}:  {it:real matrix} containing data (each pair of rows {it:i,i+1} of which represent intervals)
-  {p_end}
-  
-{pstd}
-where
-
-{p 14 18 2}
-{it:digits}:  {it:real scalar} containing desired rounding. Default is {it:1e-8}.
+{p 8 18 2}
+{it:real matrix} {cmd:int_add(}{it:real matrix X, real matrix Y} [{cmd:,} {it:real scalar digits}]{cmd:)}
 
 {title:Description}
 
 {pstd}
-{cmd:int_mult()} computes term-by-term interval products of interval vectors (that is, it works like the ":*" operator). Rows of the input matrices {it: X,Y} are treated as usual, while
-the two columns are treated as lower and upper bounds of intervals. Thus, an N-by-1 interval (row) vector should be written as an N-by-2 matrix,
-with lower limits appearing in the first column and upper limits appearing in the second column. {cmd: int_mult()} multiplies the
-interval vector {it: Y} wiht the interval matrix {it: X}. The computed product is element-by-element.
+{cmd:int_add()} adds two conformable interval matrices. Each adjacent pair of columns is an interval. If X contains [a,b] and Y contains [c,d] in corresponding positions, the returned interval is [a+c,b+d], with outward rounding.
 
 {pstd}
-Roughly speaking, interval multiplication is described by concatinating all possible ways of multiplying one interval
-by another. For example, multiplying the 
-interval [-1,5] with the interval [2,4] gives the result [-4,20].
+X and Y must have the same dimensions and an even number of columns.
 
-{title: Options}
-
-{pstd}
-The option {it: digits} specifies the minimal roundoff error used in interval computations. In effect, this sets the size of the
-smallest interval recognizable by the interval addition operation and is necessary for so as not to get misleading results in the
-course of interval computations.  The second example below shows how {cmd:int_mult()} automatically rounds lower limits down
-and upper limits up according to {it: digits}. See {help int_utils##r_up:r_up()} or {help int_utils##r_down:r_down()} for further details concerning rounding.
-
-{title: Remarks}
-
-{pstd}
-{cmd:int_mult()} does not check if it is in fact true that the lower limits of intervals are less than or equal to upper limits; hence, 
-users must exert care that this is in fact the case. 
-
-{pstd}Examples:
-
-Consider the sets of (interval) vectors: 
+{title:Example}
 
 {com}. mata: X=(-1,1) \ (2,4)
-{com}. mata: Y=(2,3) \ (4,5) 
-{com}. mata: int_mult(X,Y)
-{res}           {txt}    1   2     
-            {c TLC}{hline 8}{c TRC}
-          1 {c |}{res} -3   3 {c    |}
-          2 {c |}{res} -3  20 {c    |}
-            {c BLC}{hline 8}{c BRC}
-{txt}
-
-{com}. mata: X=(-.123456799,-.123456798) 
-{com}. mata: Y=(1,1) 
-{com}. mata: int_mult(X,Y)
-{res}           {txt}           1           2     
-            {c TLC}{hline 23}{c TRC}
-          1 {c |}{res} -.1234568   -.1234567 {c    |}
-            {c BLC}{hline 23}{c BRC}
-{txt}
-{com}. mata: int_mult(X,Y,1e-10)
-{res}           {txt}             1             2     
-            {c TLC}{hline 27}{c TRC}
-          1 {c |}{res} -.123456799   -.123456798 {c    |}
-            {c BLC}{hline 27}{c BRC}
+{com}. mata: Y=(2,3)  \ (4,5)
+{com}. mata: int_add(X,Y)
+{res}       1   4
+{res}       6   9
 {txt}
 
 
-			
-{title:Conformability}
+{marker int_sub}
+{hline}
+{bf:int_sub() -- Subtraction of intervals}
+
+{title:Syntax}
+
+{p 8 18 2}
+{it:real matrix} {cmd:int_sub(}{it:real matrix X, real matrix Y} [{cmd:,} {it:real scalar digits}]{cmd:)}
+
+{title:Description}
 
 {pstd}
-{it:X} and {it:Y} must be conformable (i. e., vectors of the same length, each with two columns). 
-Lower limits (entries in the first column) should be 
-less than upper limits (entries in even columns), but once again, whether or not this is true is not checked by {cmd:int_mult()} (or any 
-other command in {bf:int_utils}).   
-{p_end}
+{cmd:int_sub()} subtracts Y from X for conformable interval matrices. If X contains [a,b] and Y contains [c,d] in corresponding positions, the returned interval is [a-d,b-c], with outward rounding.
+
+{pstd}
+X and Y must have the same dimensions and an even number of columns.
+
+{title:Example}
+
+{com}. mata: X=(-1,1) \ (2,4)
+{com}. mata: Y=(2,3)  \ (4,5)
+{com}. mata: int_sub(X,Y)
+{res}      -4  -1
+{res}      -3   0
+{txt}
+
+
+{marker int_mult}
+{hline}
+{bf:int_mult() -- Element-by-element multiplication of intervals}
+
+{title:Syntax}
+
+{p 8 18 2}
+{it:real matrix} {cmd:int_mult(}{it:real matrix X, real matrix Y} [{cmd:,} {it:real scalar digits}]{cmd:)}
+
+{title:Description}
+
+{pstd}
+{cmd:int_mult()} computes row-by-row products of two interval vectors. X and Y must each have two columns. For each row, the function evaluates the four endpoint products and returns the smallest and largest values, with outward rounding.
+
+{pstd}
+Thus, if X contains [a,b] and Y contains [c,d], the result is
+
+{p 8 8 2}
+[min(ac,ad,bc,bd), max(ac,ad,bc,bd)].
+
+{title:Example}
+
+{com}. mata: X=(-1,1) \ (2,4)
+{com}. mata: Y=(2,3)  \ (4,5)
+{com}. mata: int_mult(X,Y)
+{res}      -3   3
+{res}       8  20
+{txt}
+
 
 {marker int_pow}
-
 {hline}
-{bf:int_pow() -- Raise an interval to a (scalar) power}
+{bf:int_pow() -- Raise intervals to a scalar power}
 
 {title:Syntax}
 
-{p 11 18 2}
-{it:real matrix} {cmd:int_pow(}{it:real matrix X, real scalar power [, real scalar digits]})
-
-{p 12 18 2}
-  {it:X}:  {it:real matrix} containing data (each pair of rows {it:i,i+1} of which represent intervals)
-  {p_end}
-{p 12 18 2}
-  {it:power}:  {it:real scalar} power to raise interval to)
-  {p_end}
-  
-{pstd}
-where
-
-{p 14 18 2}
-{it:digits}:  {it:real scalar} containing desired rounding. Default is {it:1e-8}.
-
+{p 8 18 2}
+{it:real matrix} {cmd:int_pow(}{it:real matrix X, real scalar power} [{cmd:,} {it:real scalar digits}]{cmd:)}
 
 {title:Description}
 
 {pstd}
-{cmd:int_pow()} raises a collection of intervals into powers. The matrix {it:X} must be of dimension {it:D} by 2,
-where lower interval bounds appear in the first column and upper bounds in the second column. 
-The scalar {it:power} is the power to which the intervals are to be raised, and may be either
-integral or fractional, positive or negative.  The scalar {it:digits} controls outward rounding, as discussed in {help int_utils##r_up:r_up()} or {help int_utils##r_down:r_down()}. If 
-the user attempts to raise an interval with a negative component to a negative power, missing is returned.
-
-{pstd}Example:
-
-{com}. mata: X=(0,1 \ 1,2)
-{com}. mata: int_pow(X,2)
-{res}           {txt}    1    2   
-            {c TLC}{hline 10}{c TRC}
-          1 {c |}{res}  0    1  {c |}
-          2 {c |}{res}  1    8  {c |}
-            {c BLC}{hline 10}{c BRC}
-{txt}	
-
-{hline}
-{marker int_matmult}
-{bf:int_matmult() -- Multiplication of intervals for interval computations}
-
-
-{title:Syntax}
-
-{p 11 18 2}
-{it:real matrix} {cmd:int_matmult(}{it:real matrix X, real matrix Y [, real scalar digits]})
-
-{p 4 4 2}
-where
-
-{p 12 18 2}
-  {it:X}:  {it:real matrix} containing data (each pair of rows {it:i,i+1} of which represent intervals)
-  {p_end}
-{p 12 18 2}
-  {it:Y}:  {it:real matrix} containing data (each pair of rows {it:i,i+1} of which represent intervals)
-  {p_end}
-  
-{pstd}
-where
-
-{p 12 18 2}
-{it:digits}:  {it:real scalar} containing desired rounding. Default is {it:1e-8}.
-
-{title:Description}
+{cmd:int_pow()} raises each row interval in X to the scalar power {it:power}. X must have two columns. The function returns a two-column matrix of interval bounds and applies outward rounding.
 
 {pstd}
-{cmd:int_matmult()} computes matrix products of interval matrices. Rows of the input matrices {it: X,Y} are treated as usual, while
-{it: pairs} of columns are treated as lower and upper bounds of intervals. Thus, an r-by-c interval matrix should be written as an r-by-2c matrix,
-with lower limits appearing in the first column and upper limits appearing in the second column. {cmd:int_matmult()} multiplies the
-interval matrix {it: Y} with the interval matrix {it: X}. The computations are done using the textbook brute-force matrix multiplication approach.
+For a positive odd integer power, the power function is increasing on the real line, so the two endpoints are transformed directly. For example, [-2,3]^3=[-8,27].
 
 {pstd}
-Interval matrix multiplication is done by concatinating all possible ways of multiplying the entries of two matrices, and collecting results. 
-Consider multiplying the 1-by-2 interval matrix [(1,2),(3,4)] with the 2-by-1 interval matrix [(-1,1),(0,2)]'. This requires performing the computation
-(1,2)*(-1,1)+(3,4)*(0,2). This first gives (-2,2)+(0,8), and then reduces to (-2,10). This amounts to an application of 
-{bf:{help int_utils##int_add:int_add()}} and {bf:{help int_utils##int_mult:int_mult()}}. In terms of these functions, the calculation would be carried out
-as {bf: int_add(int_mult((1,2),(-1,1)),int_mult((3,4),(0,2)))}.
-
-{title: Options}
+For a positive even integer power, the result depends on the signs of the endpoints. If the interval is entirely nonnegative or entirely nonpositive, the appropriate endpoint powers determine the bounds. If the interval contains zero, the lower bound is zero and the upper bound is the larger endpoint power. For example, [-3,2]^2=[0,9].
 
 {pstd}
-The option {it: digits} specifies the minimal roundoff error used in interval computations. In effect, this sets the size of the
-smallest interval recognizable by the interval addition operation and is necessary for so as not to get misleading results in the
-course of interval computations.  Illustrations of how {it:digits} works are given in the help entries {bf:{help int_utils##int_add:int_add()}},
-{bf:{help int_utils##int_sub:int_sub()}}, and {bf:{help int_utils##int_mult:int_mult()}}.
-
-{title: Remarks}
+By the package convention, a power of zero returns [1,1] for every nonmissing input interval.
 
 {pstd}
-{cmd:int_matmult()} does not check if it is in fact true that the lower limits of intervals are less than or equal to upper limits; hence, 
-users must exert care in assuring that this is in fact the case. 
+For a positive noninteger power, the interval must be nonnegative. If its lower bound is negative, {cmd:int_pow()} returns missing values for that row.
 
-{pstd}Examples:
+{pstd}
+For a negative power, the current implementation requires the interval to be strictly positive. If the lower bound is zero or negative, {cmd:int_pow()} returns missing values for that row. On a strictly positive interval, a negative power reverses the endpoint order; for example, [2,4]^(-1)=[0.25,0.5].
 
-Multiplication of two 2-by-2 interval matrices (which are represented as 2-by-4 matrices): 
+{pstd}
+If either input endpoint is missing, the returned interval is missing.
 
-{com}. mata: X=(0,1,2,4) \ (1,2,5,7)
-{com}. mata: Y=(-1,1,4,6) \ (3,4,7,8) 
-{com}. mata: int_matmult(X,Y)
-{res}           {txt}    1    2    3    4 
-            {c TLC}{hline 19}{c TRC}
-          1 {c |}{res}  5   17   14   38 {c    |}
-          2 {c |}{res} 13   30   39   68 {c    |}
-            {c BLC}{hline 19}{c BRC}
+{title:Examples}
+
+{com}. mata: int_pow((1,2),2)
+{res}       1   4
 {txt}
 
-{title:Conformability}
+{com}. mata: int_pow((-2,-1),3)
+{res}      -8  -1
+{txt}
+
+{com}. mata: int_pow((-2,3),2)
+{res}       0   9
+{txt}
+
+{com}. mata: int_pow((1,4),.5)
+{res}       1   2
+{txt}
+
+
+{marker int_matmult}
+{hline}
+{bf:int_matmult() -- Multiplication of interval matrices}
+
+{title:Syntax}
+
+{p 8 18 2}
+{it:real matrix} {cmd:int_matmult(}{it:real matrix X, real matrix Y} [{cmd:,} {it:real scalar digits}]{cmd:)}
+
+{title:Description}
 
 {pstd}
-{it:X} and {it:Y} must be conformable matrices. Usually, if {it: X} is a r1-by-c1 matrix, and Y is r2-by-c2, then it must be the case that c1=r2. 
-In the case of interval computations, {it: X} is a matrix of intervals held in a r1-by-(2*c1) matrix, and {it: Y} is a matrix of intervals held in a
-r2-by-(2*c2) matrix. Hence, for interval computations executed in this fashion, it is required that {it: Y} has half as many rows as {it: X} has columns. 
-For example, if {it: X} is a 3-by-6 interval matrix (implying that {it: X} is really a 3-by-3 matrix of intervals), then {it: Y} should be 3-by-(2*c2). 
-As a final note, {cmd:int_matmult()} can be used to compute standard inner (dot) products of vectors; in this case {it: X} is 1-by-(2*N) and {it: Y} is N-by-2.
-{p_end}
+{cmd:int_matmult()} performs standard matrix multiplication using interval addition and interval multiplication. An r-by-c matrix of intervals is stored as an r-by-(2c) real matrix. Thus, if X represents an r-by-c interval matrix and Y represents a c-by-d interval matrix, X has r rows and 2c columns, Y has c rows and 2d columns, and the result has r rows and 2d columns.
+
+{title:Example}
+
+{com}. mata: A=(0,1,2,4) \ (1,2,5,7)
+{com}. mata: B=(-1,1,4,6) \ (3,4,7,8)
+{com}. mata: int_matmult(A,B)
+{res}       5  17  14  38
+{res}      13  30  39  68
+{txt}
+
 
 {marker int_rowmult}
 {hline}
-{bf:int_rowmult() -- Row-wise products of intervals for interval computations}
-
+{bf:int_rowmult() -- Products across row-form intervals}
 
 {title:Syntax}
 
-{p 11 18 2}
-{it:real matrix} {cmd:int_rowmult(}{it:real matrix X [, real scalar digits]}{cmd:)}{txt}
-
-{p 4 4 2}
-where
-
-{p 12 18 2}
-  {it:X}:  {it:real matrix} containing data (each pair of rows {it:i,i+1} of which represent intervals)
-  {p_end}
-  
-{pstd}
-where
-
-{p 14 18 2}
-{it:digits}:  {it:real scalar} containing desired rounding. Default is {it:1e-8}.
+{p 8 18 2}
+{it:real matrix} {cmd:int_rowmult(}{it:real matrix X} [{cmd:,} {it:real scalar digits}]{cmd:)}
 
 {title:Description}
 
 {pstd}
-{cmd:int_rowmult()} computes rowwise products of intervals. Rows of the input matrix {it: X} are treated as usual, while
-each pair of columns are treated as lower and upper bounds, respectively, of intervals. Thus, an N-by-1 interval (row) 
-vector should be written as an N-by-2 matrix,
-with lower limits appearing in the first column and upper limits appearing in the second column. {cmd:int_rowmult()} treats 
-each pair of columns as intervals, and computes a single N-by-2 matrix representing the interval product of all represented intervals.
-For details as to how interval multiplication is defined, see {bf:{help int_utils##int_mult: int_mult()}}.
+{cmd:int_rowmult()} treats each adjacent pair of columns in X as an interval and multiplies all intervals across each row. If X has r rows and 2c columns, the result has r rows and two columns.
 
-{title: Options}
+{title:Example}
 
-{pstd}
-The option {it: digits} specifies the minimal roundoff error used in interval computations. In effect, this sets the size of the
-smallest interval recognizable by the interval addition operation and is necessary for so as not to get misleading results in the
-course of interval computations.  For details, see the help entries {bf:{help int_utils##int_add:int_add()}}, {bf:{help int_utils##int_sub: int_sub()}}, 
-or {bf:{help int_utils##int_mult:int_mult()}}.
-
-{title: Remarks}
-
-{pstd}
-{cmd: int_rowmult()} does not check if it is in fact true that the lower limits of intervals are less than or equal to upper limits; hence, 
-users must exert care that this is in fact the case. 
-
-{pstd}Examples:
-
-Consider the rows of a matrix {it: X} which are successive intervals: 
-
-{com}. mata: X=(-1,1),(2,4) \ (2,3),(4,5)
+{com}. mata: X=(-1,1,2,4) \ (2,3,4,5)
 {com}. mata: int_rowmult(X)
-{res}           {txt}    1   2     
-            {c TLC}{hline 8}{c TRC}
-          1 {c |}{res} -4   4 {c    |}
-          2 {c |}{res}  8  15 {c    |}
-            {c BLC}{hline 8}{c BRC}
+{res}      -4   4
+{res}       8  15
 {txt}
-			
-{title:Conformability}
-
-{pstd}
-As it is a sequence of intervals {it:X} should have an even number of entries, where odd entries are lower limits and even entries are upper limits.    
-{p_end}
 
 
 {marker int_rowadd}
 {hline}
-{bf:int_rowadd() -- Row-wise sums of intervals for interval computations}
-
+{bf:int_rowadd() -- Sums across row-form intervals}
 
 {title:Syntax}
 
-{p 11 18 2}
-{it:real matrix} {cmd:int_rowadd(}{it:real matrix X [, real scalar digits]})
-
-{p 4 4 2}
-where
-
-{p 12 18 2}
-  {it:X}:  {it:real matrix} containing data (each pair of rows {it:i,i+1} of which represent intervals)
-  {p_end}
-  
-{pstd}
-where
-
-{p 14 18 2}
-{it:digits}:  {it:real scalar} containing desired rounding. Default is {it:1e-8}
+{p 8 18 2}
+{it:real matrix} {cmd:int_rowadd(}{it:real matrix X} [{cmd:,} {it:real scalar digits}]{cmd:)}
 
 {title:Description}
 
 {pstd}
-{cmd:int_rowadd()} computes rowwise sums of intervals. Rows of the input matrix {it: X} are treated as usual, while
-each pair of columns are treated as lower and upper bounds, respectively, of intervals. Thus, an N-by-1 interval (row) 
-vector should be written as an N-by-2 matrix,
-with lower limits appearing in the first column and upper limits appearing in the second column. {cmd: int_rowadd()} treats 
-each pair of columns as intervals, and computes a single N-by-2 matrix representing the interval sum of all represented intervals.
-For details as to how interval addition is defined, see {bf:{help int_utils##int_add: int_add()}}.
+{cmd:int_rowadd()} treats each adjacent pair of columns in X as an interval and adds all intervals across each row. If X has r rows and 2c columns, the result has r rows and two columns.
 
-{title: Options}
+{title:Example}
 
-{pstd}
-The option {it: digits} specifies the minimal roundoff error used in interval computations. In effect, this sets the size of the
-smallest interval recognizable by the interval addition operation and is necessary for so as not to get misleading results in the
-course of interval computations.  For details, see the help entries {bf:{help int_utils##int_add:int_add()}}, {bf:{help int_utils##int_sub:int_sub()}}, 
-or {bf:{help int_utils##int_mult:int_mult()}}.
-
-{title: Remarks}
-
-{pstd}
-{cmd:int_rowadd()} does not check if it is in fact true that the lower limits of intervals are less than or equal to upper limits; hence, 
-users must exert care that this is in fact the case. 
-
-{pstd}Examples:
-
-Consider the rows of a matrix {it: X} which are successive intervals: 
-
-{com}. mata: X=(-1,1),(2,4) \ (2,3),(4,5)
+{com}. mata: X=(-1,1,2,4) \ (2,3,4,5)
 {com}. mata: int_rowadd(X)
-{res}           {txt}   1  2     
-            {c TLC}{hline 6}{c TRC}
-          1 {c |}{res} 1  5 {c    |}
-          2 {c |}{res} 6  8 {c    |}
-            {c BLC}{hline 6}{c BRC}
+{res}       1   5
+{res}       6   8
 {txt}
-			
-{title:Conformability}
 
-{pstd}
-As it is a sequence of intervals {it:X} should have an even number of entries, where odd entries are lower limits and even entries are upper limits.    
-{p_end}
 
 {marker int_transpose}
 {hline}
-{bf:int_transpose() -- Transposition of interval matrices}
-
+{bf:int_transpose() -- Transpose an interval matrix}
 
 {title:Syntax}
 
-{p 11 18 2}
-{it:real matrix} {cmd:int_transpose(}{it:real matrix X})
+{p 8 18 2}
+{it:real matrix} {cmd:int_transpose(}{it:real matrix X}{cmd:)}
 
-{p 4 4 2}
-where
-
-{p 12 18 2}
-  {it:X}:  {it:real matrix} containing data (each pair of rows {it:i,i+1} of which represent intervals)
-  {p_end}
-  
 {title:Description}
 
 {pstd}
-{cmd:int_transpose()} transposes interval matrices. Rows of the input matrix {it:X} are treated as usual, while
-{it: pairs} of columns are treated as lower and upper bounds of intervals. Thus, an r-by-c interval matrix should be written as an r-by-2c matrix,
-with lower limits appearing in the first column and upper limits appearing in the second column.
+{cmd:int_transpose()} transposes an interval matrix while preserving each lower/upper pair. If X represents an r-by-c interval matrix and is therefore stored as r-by-(2c), the result represents a c-by-r interval matrix and is stored as c-by-(2r).
 
+{title:Example}
 
-{title: Remarks}
-
-{pstd}
-{cmd: int_transpose()} does not check if it is in fact true that the lower limits of intervals are less than or equal to upper limits; hence, 
-users must exert care in assuring that this is in fact the case. 
-
-{pstd}Examples:
-
-Transposition of an interval matrix: 
-
-{com}. mata: X=(0,1,2,4) \ (1,2,5,7)
-{com}. mata: int_transpose(X)
-{res}           {txt}    1    2    3    4 
-            {c TLC}{hline 19}{c TRC}
-          1 {c |}{res}  0    1    1    2 {c    |}
-          2 {c |}{res}  2    4    5    7 {c    |}
-            {c BLC}{hline 19}{c BRC}
+{com}. mata: A=(0,1,2,4) \ (1,2,5,7)
+{com}. mata: int_transpose(A)
+{res}       0   1   1   2
+{res}       2   4   5   7
 {txt}
 
-{title:Conformability}
-
-{pstd}
-{it:X} and {it:Y} must be conformable matrices. Usually, if {it: X} is a r1-by-c1 matrix, and Y is r2-by-c2, then it must be the case that c1=r2. 
-In the case of interval computations, {it: X} is a matrix of intervals held in a r1-by-(2*c1) matrix, and {it: Y} is a matrix of intervals held in a
-r2-by-(2*c2) matrix. Hence, for interval computations executed in this fashion, it is required that {it: Y} has half as many rows as {it: X} has columns. 
-For example, if {it: X} is a 3-by-6 interval matrix (implying that {it: X} is really a 3-by-3 matrix of intervals), then {it: Y} should be 3-by-(2*c2). 
-As a final note, {cmd: int_matmult()} can be used to compute standard inner (dot) products of vectors; in this case {it: X} is 1-by-(2*N) and {it: Y} is N-by-2.
-{p_end}
 
 {marker int_rowmatmult}
 {hline}
-{bf:int_rowmatmult() -- (Square) matrix-interval products in parallel, where matrices are in single row form}
-
+{bf:int_rowmatmult() -- Multiply square interval matrices stored as rows}
 
 {title:Syntax}
 
-{p 11 18 2}
-{it:real matrix} {cmd:int_rowmatmult(}{it:real matrix X, real matrix Y [, real scalar digits]})
-
-{p 4 4 2}
-where
-
-{p 12 18 2}
-  {it:X}:  {it:real matrix} containing data (each pair of rows {it:i,i+1} of which represent entries in order of an interval)
-  {p_end}
-{p 12 18 2}
-  {it:Y}:  {it:real matrix} containing data (each pair of rows {it:i,i+1} of which represent entries in order of an interval matrix)
-  {p_end}
-  
-{pstd}
-where
-
-{p 14 18 2}
-{it:digits}:  {it:real scalar} containing desired rounding. Default is {it:1e-8}
+{p 8 18 2}
+{it:real matrix} {cmd:int_rowmatmult(}{it:real matrix A, real matrix B} [{cmd:,} {it:real scalar digits}]{cmd:)}
 
 {title:Description}
 
 {pstd}
-{cmd:int_rowmatmult()} computes rowwise products of interval matrices, where each row of {it:X} and {it:Y} holds all matrix entries.
-Ignoring the interval component of the problem for the moment, consider the case of multiplying two 3-by-3 matrices. {cmd:int_rowmatmult()}
-would correspond to reshaping (see, e.g., {bf:{help mf_rowshape: rowshape()}} each matrix into single 1-by-9 rows and stacking them. The advantage
-is that now matrix multiplication can proceed in parallel, observation by observation. 
+{cmd:int_rowmatmult()} performs interval matrix multiplication in parallel when each square interval matrix has been flattened into a single row. For an r-by-r interval matrix, one row contains 2r^2 real entries. Corresponding rows of A and B are multiplied.
 
 {pstd}
-{cmd:int_rowmatmult()} executes this sort of operation using interval computations. Square in this case are represented by a r-by-2r setting,
-where each pair of columns represents an interval; see {bf:{help int_utils##int_matmult: int_matmult()}} for more discussion. In the case of {cmd:int_rowmatmult()},
-each interval matrix is held in a single row of dimension 1-by-(2r^2). 
+A and B should have the same number of rows and should each represent square interval matrices of the same dimension. The function does not explicitly validate that the number of columns corresponds to a square matrix.
 
-{title: Options}
+{title:Example}
 
-{pstd}
-The option {it: digits} specifies the minimal roundoff error used in interval computations. In effect, this sets the size of the
-smallest interval recognizable by the interval addition operation and is necessary for so as not to get misleading results in the
-course of interval computations.  For details, see the help entries {bf:{help int_utils##int_add: int_add()}}, {bf:{help int_utils##int_sub:int_sub()}}, 
-or {bf:{help int_utils##int_mult: int_mult()}}.
+{com}. mata: A=(0,1,2,4) \ (1,2,5,7)
+{com}. mata: B=(-1,1,4,6) \ (3,4,7,8)
+{com}. mata: Ar=rowshape(A,1)
+{com}. mata: Br=rowshape(B,1)
+{com}. mata: int_rowmatmult(Ar,Br)
+{res}       5  17  14  38  13  30  39  68
+{txt}
 
-{title: Remarks}
-
-{pstd}
-{cmd: int_rowmatmult()} does not check if it is in fact true that the lower limits of intervals are less than or equal to upper limits; hence, 
-users must exert care that this is in fact the case. Moreover, {cmd:int_rowmatmult()} does not check if the represented matrices are square, so care must
-also be exerted that matrices are of correct dimension.
-
-{pstd}Examples:
-
-Multiplication of two 2-by-2 interval matrices (which are represented as 2-by-4 matrices): 
-
-{com}. mata: X=(0,1,2,4) \ (1,2,5,7)
-{com}. mata: Y=(-1,1,4,6) \ (3,4,7,8) 
-{com}. mata: int_matmult(X,Y)
-{res}           {txt}    1    2    3    4 
-            {c TLC}{hline 19}{c TRC}
-          1 {c |}{res}  5   17   14   38 {c    |}
-          2 {c |}{res} 13   30   39   68 {c    |}
-            {c BLC}{hline 19}{c BRC}
-			
-{com}. mata: X=rowshape(X,1)
-{com}. mata: Y=rowshape(Y,1)
-{com}. mata: int_rowmatmult(X,Y)
-{res}           {txt}    1    2    3    4    5    6    7    8  
-            {c TLC}{hline 39}{c TRC}
-          1 {c |}{res}  5   17   14   38   13   30   39   68 {c    |}
-            {c BLC}{hline 39}{c BRC}
-			
-			{txt}	
-{title:Conformability}
-
-{pstd}
-As {it:X,Y} represent a collection of {it:m} square matrices, they should have dimension m-by-(2*r^2),
-where odd entries are lower limits and even entries are upper limits.    
-{p_end}
 
 {marker int_rowmatvecmult}
 {hline}
-{bf:int_rowmatvecmult() -- (Square) matrix-vector interval products in parallel, where matrices and vectors are in single row form}
-
+{bf:int_rowmatvecmult() -- Multiply row-form square interval matrices by row-form interval vectors}
 
 {title:Syntax}
 
-{p 11 18 2}
-{it:real matrix} {cmd:int_rowmatvecmult(}{it:real matrix X, real matrix y [, real scalar digits]})
-
-{p 4 4 2}
-where
-
-{p 12 18 2}
-  {it:X}:  {it:real matrix} containing data (each pair of rows {it:i,i+1} of which represent entries in order of an interval)
-  {p_end}
-{p 12 18 2}
-  {it:y}:  {it:real matrix} containing data (each pair of rows {it:i,i+1} of which represent entries in order of an interval matrix)
-  {p_end}
-  
-{pstd}
-where
-
-{p 14 18 2}
-{it:digits}:  {it:real scalar} containing desired rounding. Default is {it:1e-8}.
+{p 8 18 2}
+{it:real matrix} {cmd:int_rowmatvecmult(}{it:real matrix A, real matrix B} [{cmd:,} {it:real scalar digits}]{cmd:)}
 
 {title:Description}
 
 {pstd}
-{cmd:int_rowmatvecmult()} is a companion to {bf:{help int_utils##int_matmult:int_matmult()}}. It computes rowwise products of interval matrices
-and interval vectors, where each row of {it:X} holds an interval matrix and each row of {it: y} holds an interval vector.
-Ignoring the interval component of the problem for the moment, consider the case of multiplying a sequence of
-3-by-3 matrices and 3-by-1 column vectors. 
-{cmd:int_rowmatvecmult()} would correspond to reshaping (see, e.g., {bf:{help mf_rowshape:rowshape()}}) each matrix into 1-by-9 rows 
-and stacking them, and reshaping each vector into 1-by-3 rows and stacking them. 
-The advantage is that now matrix multiplication can proceed in parallel rather than through looping.  
+{cmd:int_rowmatvecmult()} multiplies square interval matrices by interval column vectors in parallel. Each row of A contains one flattened r-by-r interval matrix, so A has 2r^2 columns. Each corresponding row of B contains one interval vector of length r, so B has 2r columns. The returned matrix has 2r columns.
 
 {pstd}
-{cmd:int_rowmatvecmult()} executes this sort of operation using interval computations. Square matrices in this case are represented 
-by a r-by-2r collection of intervals, where each pair of columns represents an interval; see {bf:{help int_utils##int_matmult:int_matmult()}} for more discussion. 
-A conformable interval vector written in row form is of dimension 1-by-(2r). 
+A and B should have the same number of rows. The represented matrices should be square and conformable with the represented vectors.
 
-{title: Options}
+{title:Example}
 
-{pstd}
-The option {it: digits} specifies the minimal roundoff error used in interval computations. In effect, this sets the size of the
-smallest interval recognizable by the interval addition operation and is necessary for so as not to get misleading results in the
-course of interval computations.  For details, see the help entries {bf:{help mf_int_add: int_add()}}, {bf:{help mf_int_sub: int_sub()}}, 
-or {bf:{help int_utils##int_mult: int_mult()}}.
+{com}. mata: A=(0,1,2,4) \ (1,2,5,7)
+{com}. mata: b=(-1,1) \ (4,6)
+{com}. mata: Ar=rowshape(A,1)
+{com}. mata: br=rowshape(b,1)
+{com}. mata: int_rowmatvecmult(Ar,br)
+{res}       7  25  18  44
+{txt}
 
-{title: Remarks}
-
-{pstd}
-{cmd: int_rowmatvecmult()} does not check if it is in fact true that the lower limits of intervals are less than or equal to upper limits; hence, 
-users must exert care that this is in fact the case. Moreover, {cmd:int_rowmatmult()} does not check if the represented matrices are square, so care must
-also be exerted that matrices are of correct dimension.
-
-{pstd}Examples:
-
-Multiplication of two 2-by-2 interval matrices (which are represented as 2-by-4 matrices): 
-
-{com}. mata: X=(0,1,2,4) \ (1,2,5,7)
-{com}. mata: Y=(-1,1) \ (4,6)  
-{com}. mata: int_matmult(X,Y)
-{res}           {txt}    1    2 
-            {c TLC}{hline 9}{c TRC}
-          1 {c |}{res}  7   25 {c    |}
-          2 {c |}{res} 18   44 {c    |}
-            {c BLC}{hline 9}{c BRC}
-			
-{com}. mata: X=rowshape(X,1)
-{com}. mata: Y=rowshape(Y,1)
-{com}. mata: int_rowmatvecmult(X,Y)
-{res}           {txt}    1    2    3    4  
-            {c TLC}{hline 19}{c TRC}
-          1 {c |}{res}  7   25   18   44 {c    |}
-            {c BLC}{hline 19}{c BRC}
-			
-			{txt}	
-{title:Conformability}
-
-{pstd}
-As {it:X} represents a collection of {it:m} square (interval) matrices, and {it: y} represents a collection of 
-{it: X} should have dimension m-by-(2*r^2), and {it: y} should have dimension m-by-(2r). In each case, 
-Odd column entries are lower limits of intervals and even entries are upper limits of intervals.    
-{p_end}
 
 {marker int_rowtranspose}
-
 {hline}
-{bf:int_rowtranpose() -- Transpose of a (square) interval matrix written in single row form}
-
+{bf:int_rowtranspose() -- Transpose square interval matrices stored as rows}
 
 {title:Syntax}
 
-{p 11 18 2}
-{it:real matrix} {cmd:int_rowtranspose(}{it:real matrix X})
-
-{p 4 4 2}
-where
-
-{p 12 18 2}
-  {it:X}:  {it:real matrix} containing data (each pair of rows {it:i,i+1} of which represent entries in order of an interval)
-  {p_end}
-
+{p 8 18 2}
+{it:real matrix} {cmd:int_rowtranspose(}{it:real matrix A}{cmd:)}
 
 {title:Description}
 
 {pstd}
-{cmd:int_rowtranspose()} is a companion to {bf:{help int_utils##int_rowmatmult:int_rowmatmult()}}. It computes rowwise transposes of interval matrices
-and may help in performing rowwise interval computations.
-
-{pstd}Examples:
-
-Reshaping and transposing a 2-by-2 interval matrix: 
-
-{com}. mata: X=(0,1,2,4) \ (1,2,5,7)
-{com}. mata: X=rowshape(X,1)
-{com}. mata: int_rowtranspose(X)
-{res}           {txt}    1    2    3    4    5    6    7    8 
-            {c TLC}{hline 39}{c TRC}
-          1 {c |}{res}  0    1    1    2    2    4    5    7 {c    |}
-            {c BLC}{hline 39}{c BRC}
-			
-			{txt}	
-{title:Conformability}
+{cmd:int_rowtranspose()} transposes square interval matrices that have been flattened into row form. Each row of A contains 2r^2 real entries representing an r-by-r interval matrix. The result has the same dimensions as A, with interval entries reordered to represent the transpose.
 
 {pstd}
-As {it:X} represents a collection of {it:m} square (interval) matrices, 
-{it: X} should have dimension m-by-(2*r^2). In each case, 
-Odd column entries are lower limits of intervals and even entries are upper limits of intervals.    
-{p_end}
+The function does not explicitly check that the number of columns corresponds to a square interval matrix.
+
+{title:Example}
+
+{com}. mata: A=(0,1,2,4) \ (1,2,5,7)
+{com}. mata: Ar=rowshape(A,1)
+{com}. mata: int_rowtranspose(Ar)
+{res}       0   1   1   2   2   4   5   7
+{txt}
+
 
 {marker int_int}
 {hline}
-{bf:int_int() -- Intersection of intervals for interval computations}
-
+{bf:int_int() -- Intersection of intervals}
 
 {title:Syntax}
 
-{p 11 18 2}
-{it:real matrix} {cmd:int_int(}{it:real matrix X, real matrix Y})
+{p 8 18 2}
+{it:real matrix} {cmd:int_int(}{it:real matrix X, real matrix Y}{cmd:)}
 
-{p 4 4 2}
-where
-
-{p 12 18 2}
-  {it:X}:  {it:real matrix} containing data (pairs of rows of which represent intervals)
-  {p_end}
-{p 12 18 2}
-  {it:Y}:  {it:real matrix} containing data (pairs of rows of which represent intervals)
-  {p_end}
-  
 {title:Description}
 
 {pstd}
-{cmd:int_int()} computes row-by-row interval intersections of two interval vectors. Rows of the input matrices {it: X,Y} are treated as usual, while
-the first column of {it: X} and {it: Y} is treated as the lower limit of an interval, and the second column of {it: X} and {it: Y}
-are treated as upper limits. An N-by-1 interval (column) vector should be represented in mata as an N-by-2 matrix. 
+{cmd:int_int()} computes row-by-row intersections of two interval vectors. X and Y must each have two columns. If X contains [a,b] and Y contains [c,d], the intersection is [max(a,c),min(b,d)] when max(a,c)<=min(b,d). If the two intervals do not intersect, both returned bounds are missing.
 
 {pstd}
-Interval intersection is simply returns the range of common elements for two interval vectors. For example, the intervals 
-[-1,1] and [0,4] have intersection [0,1]. 
+Intervals that meet at a single endpoint are treated as intersecting and return a degenerate interval at that point.
 
-{title: Remarks}
-
-{pstd}
-{cmd: int_int()} does not check if it is in fact true that the lower limits of intervals are less than or equal to upper limits; hence, 
-users must exert care that this is in fact the case. {cmd: int_int()} returns missing values if the intervals do not intersect.
-
-{pstd}Examples:
+{title:Example}
 
 {com}. mata: X=(-1,1) \ (2,4)
-{com}. mata: Y=(0,3) \ (5,6) 
+{com}. mata: Y=(0,3)  \ (5,6)
 {com}. mata: int_int(X,Y)
-{res}           {txt}   1   2     
-            {c TLC}{hline 7}{c TRC}
-          1 {c |}{res} 0   1 {c    |}
-          2 {c |}{res} .   . {c    |}
-            {c BLC}{hline 7}{c BRC}
+{res}       0   1
+{res}       .   .
 {txt}
-			
-{title:Conformability}
 
-{pstd}
-{it:X} and {it:Y} must be of the same length, each with two columns.  Moreover, lower limits (entries in the first column) should be 
-less than upper limits (entries in the second column). Some care must be exercised in assuring this, as {cmd:int_int()} does not check
-whether or not it is true.
-{p_end}
 
 {marker int_rowint}
 {hline}
-{bf:int_int() -- Rowwise intersection of intervals for interval computations}
-
+{bf:int_rowint() -- Intersection of corresponding row-form intervals}
 
 {title:Syntax}
 
-{p 11 18 2}
-{it:real matrix} {cmd:int_int(}{it:real matrix X, real matrix Y})
+{p 8 18 2}
+{it:real matrix} {cmd:int_rowint(}{it:real matrix X, real matrix Y}{cmd:)}
 
-{p 4 4 2}
-where
-
-{p 12 18 2}
-  {it:X,Y}:  {it:real matrix} containing data (each pair of columns {it:i,i+1} of which represent intervals)
-  {p_end}
-  
 {title:Description}
 
 {pstd}
-{cmd:int_rowint()} computes interval intersections of a set of row-interval vectors, arranged as columns of the matrices {it: X}
-and {it: Y}.
-Each pair of columns of both matrices {it: i,i+1} is treated as a separate interval. Effectively, {cmd: int_rowint()} applies 
-{bf:{help int_utils##int_int:int_int()}} repeatedly to each pair of columns of {it: X} and {it: Y}. For the definition of interval intersection, see 
-{bf:{help int_utils##int_int:int_int()}}. 
+{cmd:int_rowint()} applies {help int_utils##int_int:int_int()} to each adjacent pair of columns of conformable row-form interval matrices X and Y. The output has the same dimensions as the inputs. A pair of missing values marks a pair of intervals that do not intersect.
 
-{title: Remarks}
+{title:Example}
 
-{pstd}
-{cmd:int_rowint()} does not check if it is in fact true that the lower limits of intervals are less than or equal to upper limits; hence, 
-users must exert care that this is in fact the case. {cmd:int_rowint()} returns missing values if intervals do not intersect.
-
-{pstd}Examples:
-
-Consider the addition of two interval vectors: 
-
-{com}. mata: X=-1,1,0,3 \ 2,4,5,6
-{com}. mata: Y=0,1,2,3 \ 1,2,3,4
+{com}. mata: X=(-1,1,0,3) \ (2,4,5,6)
+{com}. mata: Y=(0,1,2,3)  \ (1,2,3,4)
 {com}. mata: int_rowint(X,Y)
-{res}           {txt}   1   2   3   4
-            {c TLC}{hline 15}{c TRC}
-          1 {c |}{res} 0   1   2   3 {c    |}
-          2 {c |}{res} 2   2   .   . {c    |}
-            {c BLC}{hline 15}{c BRC}
+{res}       0   1   2   3
+{res}       2   2   .   .
 {txt}
-			
-{title:Conformability}
 
-{pstd}
-{it:X} and {it:Y} must be of the same length, each with the same number of columns.  Moreover, lower limits (entries in the first column) should be 
-less than upper limits (entries in the second column). Some care must be exercised in assuring this, as {cmd: int_int()} does not check
-whether or not it is true.
-{p_end}
 
 {marker int_hun}
 {hline}
-{bf:int_hun() -- Interval hull (union) for interval computations}
-
+{bf:int_hun() -- Interval hull}
 
 {title:Syntax}
 
-{p 11 18 2}
-{it:real matrix} {cmd:int_hun(}{it:real matrix X, real matrix Y  [, real scalar digits]})
+{p 8 18 2}
+{it:real matrix} {cmd:int_hun(}{it:real matrix X, real matrix Y} [{cmd:,} {it:real scalar digits}]{cmd:)}
 
-{p 4 4 2}
-where
-
-{p 12 18 2}
-  {it:X}:  {it:real matrix} containing data (first column represents lower bounds, the second upper bounds) of an interval)
-  {p_end}
-{p 12 18 2}
-  {it:Y}:  {it:real matrix} containing data (first column represents lower bounds, the second upper bounds) of an interval)
-  {p_end}
-
-{pstd}
-where
-
-{p 14 18 2}
-{it:digits}:  {it:real scalar} containing desired rounding. Default is {it:1e-8}
-  
-  
 {title:Description}
 
 {pstd}
-{cmd:int_hun()} computes the interval hull of two interval (column) vectors. Rows of the input matrices {it: X,Y} are treated as usual, while
-the first column of {it: X} and {it: Y} is treated as the lower limit of an interval, and the second column of {it: X} and {it: Y}
-are treated as upper limits. An N-by-1 interval (column) vector should be represented in mata as an N-by-2 matrix. 
+{cmd:int_hun()} computes the interval hull of two interval vectors. X and Y must each have two columns. For intervals [a,b] and [c,d], the hull is
+
+{p 8 8 2}
+[min(a,c), max(b,d)].
 
 {pstd}
-The interval hull is, roughly speaking, the largest interval that contains the intervals in the rows of {it: X} and {it: Y}. 
-For example, the interval hull
-of (-1,3) and (-2,2) is (-2,3). While this is seemingly the same as the union of two intervals, the hull fills in gaps. So, for example, the
-interval hull of (-2,-1) and (0,1) is the interval (-2,1). 
-
-{title: Options}
+The interval hull is the smallest interval containing both original intervals. Equivalently, in one dimension it is the convex hull of their union. The intervals do not need to intersect. For example, the hull of [1,2] and [4,5] is [1,5].
 
 {pstd}
-The option {it: digits} specifies the minimal roundoff error used in interval computations. In effect, this sets the size of the
-smallest interval recognizable by the interval addition operation and is necessary for so as not to get misleading results in the
-course of interval computations.  Illustrations of how {it: digits} works are given in the help entries {bf:{help int_utils##int_add:int_add()}},
-{bf:{help int_utils##int_sub:int_sub()}}, and {bf:{help int_utils##int_mult:int_mult()}}.
+Lower bounds are rounded downward and upper bounds upward according to {it:digits}.
 
-{pstd} 
-In the case of interval hull computations, the idea is to get the smallest interval that contains all the elements of two intervals. Hence, 
-lower limits are rounded {it: down} to the lower bound suggested by {it: digits}, and upper limits are rounded up to the upper bound suggested
-by {it: digits}.
-
-{title: Remarks}
-
-{pstd}
-{cmd: int_hun()} does not check if it is in fact true that the lower limits of intervals are less than or equal to upper limits; hence, 
-users must exert care that this is in fact the case. {cmd: int_hun()} returns missing values if the intervals do not intersect.
-
-{pstd}Examples:
+{title:Example}
 
 {com}. mata: X=(-1,1) \ (2,4)
-{com}. mata: Y=(0,3) \ (5,6) 
+{com}. mata: Y=(0,3)  \ (5,6)
 {com}. mata: int_hun(X,Y)
-{res}           {txt}    1   2     
-            {c TLC}{hline 8}{c TRC}
-          1 {c |}{res} -1   3 {c    |}
-          2 {c |}{res}  2   6 {c    |}
-            {c BLC}{hline 8}{c BRC}
+{res}      -1   3
+{res}       2   6
 {txt}
-			
-{title:Conformability}
+
+
+{marker int_rowhun}
+{hline}
+{bf:int_rowhun() -- Hulls of corresponding row-form intervals}
+
+{title:Syntax}
+
+{p 8 18 2}
+{it:real matrix} {cmd:int_rowhun(}{it:real matrix X, real matrix Y} [{cmd:,} {it:real scalar digits}]{cmd:)}
+
+{title:Description}
 
 {pstd}
-{it:X} and {it:Y} must be of the same length, each with two columns.  Moreover, lower limits (entries in the first column) should be 
-less than upper limits (entries in the second column). Some care must be exercised in assuring this, as {cmd: int_hun()} does not check
-whether or not it is true.
-{p_end}
+{cmd:int_rowhun()} applies {help int_utils##int_hun:int_hun()} to each adjacent pair of columns of conformable row-form interval matrices X and Y. If X and Y each have r rows and 2c columns, the result also has r rows and 2c columns.
+
+{pstd}
+This function computes a hull separately for each corresponding interval pair; it does not collapse all intervals in a row into one interval.
+
+{title:Example}
+
+{com}. mata: X=(0,1,4,5)
+{com}. mata: Y=(-1,.5,3,6)
+{com}. mata: int_rowhun(X,Y)
+{res}      -1   1   3   6
+{txt}
+
 
 {marker int_rowhull}
 {hline}
-{bf:int_rowhull() -- Rowwise interval hulls for interval computations}
-
+{bf:int_rowhull() -- Hulls down the rows of a row-form interval matrix}
 
 {title:Syntax}
 
-{p 11 18 2}
-{it:real matrix} {cmd:int_rowhull(}{it:real matrix X})
+{p 8 18 2}
+{it:real matrix} {cmd:int_rowhull(}{it:real matrix X}{cmd:)}
 
-{p 4 4 2}
-where
-
-{p 12 18 2}
-  {it:X}:  {it:real matrix} containing data (each pair of columns {it:i,i+1} of which represent intervals)
-  {p_end}
-  
 {title:Description}
 
 {pstd}
-{cmd:int_rowhull()} computes column-wise interval hull unions for a set of row-interval vectors, arranged as columns of the matrices {it: X}.
-Each pair of columns {it: i,i+1} of {it: X} is treated as a separate interval. Effectively, {cmd: int_rowhull()} applies 
-{bf:{help mf_int_hun: int_hun()}} successively to each row of {it: X} and returns a single row of entries comprising the interval hull
-of each interval in {it: X}. For the definition of the interval hull, see 
-{bf:{help mf_int_hun: int_hun()}}. 
-
-{title: Remarks}
+The documented one-argument form of {cmd:int_rowhull()} computes, for each adjacent pair of columns, the interval hull across all rows of X. If X has r rows and 2c columns, the result is a 1-by-(2c) row vector.
 
 {pstd}
-{cmd: int_rowhull()} does not check if it is in fact true that the lower limits of intervals are less than or equal to upper limits; hence, 
-users must exert care that this is in fact the case. 
+For each interval coordinate, the returned lower bound is the minimum lower bound across rows and the returned upper bound is the maximum upper bound across rows.
 
-{pstd}Examples:
+{title:Example}
 
-Consider the addition of two interval vectors: 
-
-{com}. mata: X=-1,1,0,3 \ 2,4,5,6
+{com}. mata: X=(-1,1,0,3) \ (2,4,5,6)
 {com}. mata: int_rowhull(X)
-{res}           {txt}    1   2   3   4
-            {c TLC}{hline 16}{c TRC}
-          1 {c |}{res} -1   4   0   6 {c    |}
-            {c BLC}{hline 16}{c BRC}
+{res}      -1   4   0   6
 {txt}
-			
-{title:Conformability}
 
-{pstd}
-{it:X} should have an even number of columns, where each pair of columns represents an interval vector. 
- Moreover, lower limits (entries in the first column) should be 
-less than upper limits (entries in the second column). Some care must be exercised in assuring this, as {cmd:int_int()} does not check
-whether or not it is true.
-{p_end}
 
 {marker int_collect}
 {hline}
-{bf:int_collect() -- Collection of intervals into distinct disjoint intervals}
-
+{bf:int_collect() -- Collect overlapping intervals}
 
 {title:Syntax}
 
-{p 11 18 2}
-{it:real matrix} {cmd:int_collect(}{it:real matrix X})
+{p 8 18 2}
+{it:real matrix} {cmd:int_collect(}{it:real matrix X}{cmd:)}
 
-{p 4 4 2}
-where
-
-{p 12 18 2}
-  {it:X}:  {it:real matrix} containing data (each pair of columns {it:i,i+1} of which represent intervals)
-  {p_end}
-  
 {title:Description}
 
 {pstd}
-{cmd:int_collect()} sweeps a matrix containing column-vector intervals and assembles these intervals in to 
-the smallest possible number of disjoint intervals. To be more specific, {cmd:int_collect()} takes a group of intervals and
-checks to see whether there are common points of intersection among those intervals by applying {cmd: int_rowint()} (see
-{bf:{help mf_int_rowint: int_rowint()}}). In the event that intervals overlap, {cmd: int_collect()} then combines these
-intervals by applying {cmd:int_rowhull()} (see {bf:{help mf_int_rowint: int_rowint()}}). The idea is to resolve a set of intervals
-into the smallest possible group of disjoint yet all-inclusive intervals.  
-
-{title: Remarks}
+{cmd:int_collect()} combines overlapping rows by replacing them with their rowwise interval hulls. For ordinary one-dimensional intervals, where X has two columns, the function reduces a collection of overlapping intervals to a collection of disjoint intervals whose union covers the same set.
 
 {pstd}
-{cmd: int_collect()} does not check if it is in fact true that the lower limits of intervals are less than or equal to upper limits; hence, 
-users must exert care that the numbers appearing in the odd columns {it: i} are less than their counterparts in even columns {it: i+1}.
+For row-form data with more than two columns, each row contains multiple interval coordinates. The function uses {help int_utils##int_rowint:int_rowint()} to identify overlap and {help int_utils##int_rowhull:int_rowhull()} to combine selected rows.
 
-{pstd}Examples:
+{pstd}
+The order of returned rows need not match the order of the input rows.
 
-{com}. mata: X=.1,.2,.4,.5 \ .15,.18,3,4 \10,11,12,13
+{title:Example}
+
+{com}. mata: X=(0,2) \ (1,3) \ (5,6)
 {com}. mata: int_collect(X)
-{res}           {txt}    1    2    3    4
-            {c TLC}{hline 19}{c TRC}
-          1 {c |}{res} .1   .2   .4    4 {c    |}
-          1 {c |}{res} 10   11   12   13 {c    |}		  
-            {c BLC}{hline 19}{c BRC}
+{res}       0   3
+{res}       5   6
 {txt}
-			
-{title:Conformability}
 
-{pstd}
-{it:X} should have an even number of columns, where each pair of columns represents an interval vector. 
- Moreover, lower limits (entries in the first column) should be 
-less than upper limits (entries in the second column). Some care must be exercised in assuring this, as {cmd: int_collect()} does not check
-whether or not it is true.
-{p_end}
 
 {marker int_mid}
 {hline}
-{bf:int_mid() -- Midpoints of intervals returned as intervals}
-
+{bf:int_mid() -- Midpoints returned in interval form}
 
 {title:Syntax}
 
-{p 11 18 2}
-{it:real matrix} {cmd:int_mid(}{it:real matrix X [, digits]})
+{p 8 18 2}
+{it:real matrix} {cmd:int_mid(}{it:real matrix X} [{cmd:,} {it:real scalar digits}]{cmd:)}
 
-{p 4 4 2}
-where
-
-{p 12 18 2}
-  {it:X}:  {it:real matrix} containing data (each pair of columns {it:i,i+1} of which represent intervals)
-  {p_end}
-  
 {title:Description}
 
 {pstd}
-{cmd:int_mid()} computes the interval midpoints of the collection of intervals represented by {it:X}. It differs from the related command
-{cmd:mid()} (see {bf:{help mf_mid: mid()}} in that it returns results in interval form. The midpoint of an interval is defined in the obvious 
-way; the midpoint of an interval is simply the average of its lower and upper bound. {cmd: int_mid()} returns results in interval form so as
-to ease conformability with other interval functions. So, when confronted with the interval (4,6), {cmd: int_mid()} returns the result (5,5).
-
-{title: Options}
+{cmd:int_mid()} computes the midpoint of each interval represented by adjacent columns of X and returns each midpoint in interval form. If the exact midpoint lies on the rounding grid, the returned pair is degenerate, such as [5,5]. Otherwise outward rounding can return the narrowest interval, at the requested rounding control, that brackets the midpoint.
 
 {pstd}
-The option {it: digits} specifies the minimal roundoff error used in interval computations. In effect, this sets the size of the
-smallest interval recognizable by the interval addition operation and is necessary for so as not to get misleading results in the
-course of interval computations.  Illustrations of how {it: digits} works are given in the help entries {bf:{help int_utils##int_add:int_add()}},
-{bf:{help int_utils##int_sub:int_sub()}}, and {bf:{help int_utils##int_mult:int_mult()}}. This can be important when executing {cmd: int_mid()}; if the 
-result of the midpoint calculation has more decimal places than recognized by {cmd: int_mid()}, it will return the smallest possible interval
-bracketing the middle point of the interval.
+If X has r rows and 2c columns, the result also has r rows and 2c columns.
 
-{title: Remarks}
+{title:Example}
 
-{pstd}
-{cmd: int_mid()} does not check if it is in fact true that the lower limits of intervals are less than or equal to upper limits; hence, 
-users must exert care that the numbers appearing in the odd columns {it: i} are less than their counterparts in even columns {it: i+1}.
-
-{pstd}Examples:
-
-Consider the addition of two interval vectors: 
-
-{com}. mata: X=.1,.4 \ .15,3 \10,12
+{com}. mata: X=(0,2,4,6) \ (2,4,6,10)
 {com}. mata: int_mid(X)
-{res}           {txt}       1    2 
-            {c TLC}{hline 14}{c TRC}
-          1 {c |}{res}   .25    .25 {c |}
-          2 {c |}{res} 1.575  1.575 {c |}		  
-          3 {c |}{res}    11     11 {c |}		  
-{txt}            {c BLC}{hline 14}{c BRC}
+{res}       1   1   5   5
+{res}       3   3   8   8
 {txt}
-			
-{title:Conformability}
 
-{pstd}
-{it:X} should have an even number of columns, where each pair of columns represents an interval vector. 
- Moreover, lower limits (entries in the first column) should be 
-less than upper limits (entries in the second column). Some care must be exercised in assuring this, as {cmd: int_mid()} does not check
-whether or not it is true.
-{p_end}
 
 {marker mid}
 {hline}
 {bf:mid() -- Midpoints of intervals}
 
-
 {title:Syntax}
 
-{p 11 18 2}
-{it:real matrix} {cmd:mid(}{it:real matrix X})
+{p 8 18 2}
+{it:real matrix} {cmd:mid(}{it:real matrix X}{cmd:)}
 
-{p 4 4 2}
-where
-
-{p 12 18 2}
-  {it:X}:  {it:real matrix} containing data (each pair of columns {it:i,i+1} of which represent intervals)
-  {p_end}
-  
 {title:Description}
 
 {pstd}
-{cmd:mid()} computes the midpoints of the collection of intervals represented by {it:X}. It differs from the related command
-{bf:{help mf_int_mid:int_mid()}} in that it returns results in scalar form. The midpoint of an interval is defined in the obvious 
-way; the midpoint of an interval is simply the average of its lower and upper bound. When confronted with the interval (4,6), 
-{cmd: mid()} returns the result 5.
+{cmd:mid()} computes ordinary scalar midpoints. Each adjacent pair of columns in X is interpreted as an interval [a,b], and the returned value is (a+b)/2. If X has r rows and 2c columns, the result has r rows and c columns.
 
-{title: Remarks}
+{title:Example}
 
-{pstd}
-{cmd: mid()} does not check if it is in fact true that the lower limits of intervals are less than or equal to upper limits; hence, 
-users must exert care that the numbers appearing in the odd columns {it: i} are less than their counterparts in even columns {it: i+1}.
-
-{pstd}Examples:
-
-Consider the addition of two interval vectors: 
-
-{com}. mata: X=.1,.4 \ .15,3 \10,12
+{com}. mata: X=(0,2,4,6) \ (2,4,6,10)
 {com}. mata: mid(X)
-{res}           {txt}       1  
-            {c TLC}{hline 8}{c TRC}
-          1 {c |}{res}   .25  {c |}
-          2 {c |}{res} 1.575  {c |}		  
-          3 {c |}{res}    11  {c |}		  
-{txt}            {c BLC}{hline 8}{c BRC}
+{res}       1   5
+{res}       3   8
 {txt}
-			
-{title:Conformability}
 
-{pstd}
-{it:X} should have an even number of columns, where each pair of columns represents an interval vector. 
- Moreover, lower limits (entries in the first column) should be 
-less than upper limits (entries in the second column). Some care must be exercised in assuring this, as {cmd: int_mid()} does not check
-whether or not it is true.
-{p_end}
 
 {marker int_mince}
 {hline}
-{bf:int_mince() -- Split a series of intervals in a larger list of intervals}
-
+{bf:int_mince() -- Subdivide one interval coordinate}
 
 {title:Syntax}
 
-{p 11 18 2}
-{it:real matrix} {cmd:int_mince(}{it:real matrix X, real scalar t, real scalar n})
+{p 8 18 2}
+{it:real matrix} {cmd:int_mince(}{it:real matrix X, real scalar j, real scalar n} [{cmd:,} {it:real scalar digits}]{cmd:)}
 
 {title:Description}
 
 {pstd}
-{cmd:int_mince()} resolves a specific component of a collection of intervals into smaller intervals. 
-The scalar {it: t} points In {cmd:int_mince()} to the interval represented by columns {it:2t-1,2t} of {it: X},
-while the scalar {it: n} tells  {cmd:int_mince()} how many smaller intervals to break this interval into. 
+{cmd:int_mince()} divides the jth interval coordinate of every row of X into n equal subintervals. The jth interval occupies columns 2j-1 and 2j. All other interval coordinates are repeated unchanged.
 
-{pstd}Example:
+{pstd}
+If X has r rows, the result has r*n rows. Lower and upper bounds of the newly created subintervals are outward-rounded according to {it:digits}.
+
+{pstd}
+The function assumes that j identifies an existing interval pair and that n is a positive integer; these conditions are not explicitly checked.
+
+{title:Example}
 
 {com}. mata: X=(0,1,1,2)
 {com}. mata: int_mince(X,2,4)
-{res}           {txt}    1    2     3      4  
-            {c TLC}{hline 22}{c TRC}
-          1 {c |}{res}  0   .5     1   1.25 {c  |}
-          2 {c |}{res} .5    1  1.25    1.5 {c  |}
-          3 {c |}{res}  0   .5   1.5   1.75 {c  |}
-          4 {c |}{res} .5    1  1.75      2 {c  |}
-            {c BLC}{hline 22}{c BRC}
-{txt}	
+{res}       0   1   1      1.25
+{res}       0   1   1.25   1.50
+{res}       0   1   1.50   1.75
+{res}       0   1   1.75   2
+{txt}
+
 
 {marker int_mesh}
 {hline}
-{bf:int_mesh() -- Create a mesh of intervals covering {it: [0,1]^n}}
-
+{bf:int_mesh() -- Create an interval mesh on [0,1]^n}
 
 {title:Syntax}
 
-{p 11 18 2}
-{it:real matrix} {cmd:int_mesh(}{it:real scalar n, real scalar t})
+{p 8 18 2}
+{it:real matrix} {cmd:int_mesh(}{it:real scalar n, real scalar t}{cmd:)}
 
 {title:Description}
 
 {pstd}
-{cmd:int_mesh()} creates disjoint intervals that cover the n-dimensional unit space {it: [0,1]}. The first argument {it: n} is the number
-of desired dimensions, and {it: t} describes the number of desired points per dimension. The odd-numbered columns are the lower limits of
-the intervals, while the even-numbered columns are upper limits.  Be wary: the size of the resulting matrix expands rapidly in {it: n} and {it: t}!
+{cmd:int_mesh()} partitions the n-dimensional unit cube [0,1]^n into axis-aligned interval boxes. Each dimension is divided into t equal subintervals, so the result contains t^n rows and 2n columns.
 
-{pstd}Example:
+{pstd}
+Each row is one box. Columns 1 and 2 give the lower and upper bounds for the first coordinate, columns 3 and 4 for the second coordinate, and so on.
 
-{com}. mata: int_mesh(3,2)
-{res}           {txt}    1    2    3    4    5    6 
-            {c TLC}{hline 29}{c TRC}
-          1 {c |}{res}  0   .5    0   .5    0   .5 {c    |}
-          2 {c |}{res} .5    1    0   .5    0   .5 {c    |}
-          3 {c |}{res}  0   .5   .5    1    0   .5 {c    |}
-          4 {c |}{res} .5    1   .5    1    0   .5 {c    |}
-          5 {c |}{res}  0   .5    0   .5   .5    1 {c    |}
-          6 {c |}{res} .5    1    0   .5   .5    1 {c    |}
-          7 {c |}{res}  0   .5   .5    1   .5    1 {c    |}
-          8 {c |}{res} .5    1   .5    1   .5    1 {c    |}		  
-            {c BLC}{hline 29}{c BRC}
-{txt}	
+{pstd}
+The number of rows grows rapidly with n and t. The function assumes positive integer values for n and t and does not explicitly validate them.
 
+{title:Example}
+
+{com}. mata: int_mesh(2,2)
+{res}       0   .5   0   .5
+{res}      .5    1   0   .5
+{res}       0   .5  .5    1
+{res}      .5    1  .5    1
+{txt}
 
 
 {marker int_widths}
 {hline}
 {bf:int_widths() -- Widths of intervals}
 
-
 {title:Syntax}
 
-{p 11 18 2}
-{it:real matrix} {cmd:int_widths(}{it:real matrix X})
+{p 8 18 2}
+{it:real matrix} {cmd:int_widths(}{it:real matrix X}{cmd:)}
 
-{p 4 4 2}
-where
-
-{p 12 18 2}
-  {it:X}:  {it:real matrix} containing data (each pair of columns {it:i,i+1} of which represent intervals)
-  {p_end}
-  
 {title:Description}
 
 {pstd}
-{cmd:int_widths()} computes the widths of the collection of interval column vectors represented by {it:X}. 
-The midpoint of an interval is defined in the obvious way; the distance between the upper limit and the lower limit. 
-When confronted with the interval (4,6), 
-{cmd: int_widths()} returns the result 2.
+{cmd:int_widths()} computes upper bound minus lower bound for every interval represented by adjacent columns of X. If X has r rows and 2c columns, the result has r rows and c columns.
 
-{title: Remarks}
+{title:Example}
 
-{pstd}
-{cmd: int_widths()} does not check if it is in fact true that the lower limits of intervals are less than or equal to upper limits; hence, 
-users must exert care that the numbers appearing in the odd columns {it: i} are less than their counterparts in even columns {it: i+1}.
-
-{pstd}Examples:
-
-Consider the addition of two interval vectors: 
-
-{com}. mata: X=.1,.4 \ .15,.3 \10,12
-{com}. mata: mid(X)
-{res}           {txt}    1    2    3  
-            {c TLC}{hline 14}{c TRC}
-          1 {c |}{res} .3  .15    2 {c |}
-{txt}            {c BLC}{hline 14}{c BRC}
+{com}. mata: X=(0,2,4,6) \ (2,4,6,10)
+{com}. mata: int_widths(X)
+{res}       2   2
+{res}       2   4
 {txt}
-			
-{title:Conformability}
 
-{pstd}
-{it:X} should have an even number of columns, where each pair of columns represents an interval vector. 
- Moreover, lower limits (entries in the first column) should be 
-less than upper limits (entries in the second column). Some care must be exercised in assuring this, as {cmd: int_widths()} does not check
-whether or not it is true.
-{p_end}
 
 {marker radius}
 {hline}
 {bf:radius() -- Radii of intervals}
 
-
 {title:Syntax}
 
-{p 11 18 2}
-{it:real matrix} {cmd:radius(}{it:real matrix X})
+{p 8 18 2}
+{it:real matrix} {cmd:radius(}{it:real matrix X}{cmd:)}
 
-{p 4 4 2}
-where
-
-{p 12 18 2}
-  {it:X}:  {it:real matrix} containing data (each pair of columns {it:i,i+1} of which represent intervals)
-  {p_end}
-  
 {title:Description}
 
 {pstd}
-{cmd:radius()} computes the radius of the collection of interval column vectors represented by {it:X}. 
-The radius is simply the distance from the center of an interval to its upper (and lower) limit.
-When confronted with the interval (4,6), for example, radius((4,6)) returns the result 1.
+{cmd:radius()} computes one-half of the width of every interval represented by adjacent columns of X. If X has r rows and 2c columns, the result has r rows and c columns.
 
-{title: Remarks}
+{title:Example}
 
-{pstd}
-{cmd: radius()} does not check if lower limits of intervals are less than or equal to upper limits; hence, 
-users must exert care that the numbers appearing in the odd columns {it: i} are less than their counterparts 
-in even columns {it: i+1}.
-
-{pstd}Example:
-
-{com}. mata: X=.1,.4 \ .15,.3 \10,12
+{com}. mata: X=(0,2,4,6) \ (2,4,6,10)
 {com}. mata: radius(X)
-{res}           {txt}     1     2   3  
-            {c TLC}{hline 15}{c TRC}
-          1 {c |}{res} .15  .075   2 {c |}
-{txt}            {c BLC}{hline 15}{c BRC}
+{res}       1   1
+{res}       1   2
 {txt}
-			
-{title:Conformability}
 
-{pstd}
-{it:X} should have an even number of columns, where each pair of columns represents an interval vector. 
- Moreover, lower limits (entries in the first column) should be 
-less than upper limits (entries in the second column). Some care must be exercised in assuring this, as {cmd:radius()} does not check
-whether or not it is true.
-{p_end}
 
 {marker r_up}
 {hline}
-{bf:r_up() -- Round numbers up}
-
+{bf:r_up() -- Round upward}
 
 {title:Syntax}
 
-{p 11 18 2}
-{it:real matrix} {cmd:r_up(}{it:real matrix X, real scalar digits})
+{p 8 18 2}
+{it:real matrix} {cmd:r_up(}{it:real matrix X, real scalar digits}{cmd:)}
 
-{p 4 4 2}
-where
-
-{p 12 18 2}
-  {it:X}:  {it:real matrix} containing data. 
-  {p_end}
-  
 {title:Description}
 
 {pstd}
-{cmd:r_up()} rounds numbers up according to the decimal places indicated by {it: digits}. 
+{cmd:r_up()} rounds each element of X upward using the package's rounding-control parameter {it:digits}. Internally, the function applies an upward ceiling on the grid implied by {it:digits}. It is used to construct conservative upper interval bounds.
 
+{title:Example}
 
-{pstd}Example:
-
-{com}. mata: X=.1234567891234
-{com}. mata: r_up(X,1e-4)
-{res}   .124
+{com}. mata: r_up(.1234567891234,1e-4)
+{res}       .124
 {txt}
-			
-{title:Conformability}
 
 {pstd}
-{it:X} can be any real matrix.
-{p_end}
+X may be any real matrix.
+
 
 {marker r_down}
 {hline}
-{bf:r_down() -- Round numbers down}
-
+{bf:r_down() -- Round downward}
 
 {title:Syntax}
 
-{p 11 18 2}
-{it:real matrix} {cmd:r_down(}{it:real matrix X, real scalar digits})
+{p 8 18 2}
+{it:real matrix} {cmd:r_down(}{it:real matrix X, real scalar digits}{cmd:)}
 
-{p 4 4 2}
-where
-
-{p 12 18 2}
-  {it:X}:  {it:real matrix} containing data. 
-  {p_end}
-  
 {title:Description}
 
 {pstd}
-{cmd:r_down()} rounds numbers down according to the decimal places indicated by {it: digits}. 
+{cmd:r_down()} rounds each element of X downward using the package's rounding-control parameter {it:digits}. Internally, the function applies a downward floor on the grid implied by {it:digits}. It is used to construct conservative lower interval bounds.
 
+{title:Example}
 
-{pstd}Example:
-
-{com}. mata: X=.1234567891234
-{com}. mata: r_down(X,1e-4)
-{res}   .123
+{com}. mata: r_down(.1234567891234,1e-4)
+{res}       .123
 {txt}
-			
-{title:Conformability}
 
 {pstd}
-{it:X} can be any real matrix.
-{p_end}
+X may be any real matrix.
+
 
 {title:Author}
 
 {p 4 4 2}
-Matthew Baker, Hunter College and the Graduate Center, CUNY, mjbaker@hunter.cuny.edu{p_end}
+Matthew Baker, Hunter College and the Graduate Center, CUNY
+{p_end}
+
+{p 4 4 2}
+mjbaker@hunter.cuny.edu
+{p_end}
+
 
 {title:References}
 
 {p 4 4 2}
-Jaulin, Luc, Michel Kieffer, Oliver Didrit, and Eric Walter. 2001. {it:Applied Interval Analysis}. London: Springer. 
+Jaulin, Luc, Michel Kieffer, Olivier Didrit, and Eric Walter. 2001. {it:Applied Interval Analysis}. London: Springer.
 {p_end}
 
 {p 4 4 2}
